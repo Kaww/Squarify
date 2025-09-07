@@ -25,7 +25,7 @@ let package = Package(
   ],
   dependencies: [
     .package(url: "https://github.com/Kaww/FeedbacksKit", from: "1.0.0"),
-    .package(url: "https://github.com/RevenueCat/purchases-ios-spm", from: "4.43.0"),
+    .package(url: "https://github.com/RevenueCat/purchases-ios-spm", from: "5.26.0"),
     .package(url: "https://github.com/simibac/ConfettiSwiftUI", from: "1.0.0")
   ],
   targets: [

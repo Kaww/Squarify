@@ -128,8 +128,8 @@ private struct ExportButtonPreview: View {
         Text("reset".localized)
       }
     }
-    .onChangeOf(numberOfSavedImages) { _ in
-      if numberOfSavedImages == numberOfImages {
+    .onChange(of: numberOfSavedImages) { oldValue, newValue in
+      if newValue == numberOfImages {
         loadingState = .done
       }
     }

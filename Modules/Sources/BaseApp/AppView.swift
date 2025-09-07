@@ -7,79 +7,82 @@ import Utils
 
 public struct AppView: View {
 
-    @State private var photoSelection: PhotoSelection?
-    @State private var hasAppeared = false
+  @State private var photoSelection: PhotoSelection?
+  @State private var hasAppeared = false
 
-    private let proPlanService: ProPlanService
+  private let proPlanService: ProPlanService
 
-    public init() {
-        proPlanService = ProPlanService()
-        proPlanService.configure()
-    }
+  public init() {
+    proPlanService = ProPlanService()
+    proPlanService.configure()
+  }
 
-    public var body: some View {
-        NavigationStack {
-            PhotoPickerView(selection: $photoSelection)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background { BackgroundBlurView() }
-                .toolbar { toolbarContent }
-                .fullScreenCover(item: $photoSelection) { selection in
-                    PhotoEditorView(
-                        imagesToEdit: selection.photos,
-                        imageSaver: DefaultImageSaver(),
-                        thumbnailLoader: DefaultThumbnailLoader(),
-                        onCancel: {
-                            photoSelection = nil
-                        }
-                    )
-                }
-                .task {
-                    guard !hasAppeared else { return }
-                    try? await Task.sleep(for: .seconds(1))
-                    hasAppeared = true
-                }
-        }
-        .environment(proPlanService)
-    }
-
-    private var showProText: Bool {
-        proPlanService.currentStatus == .pro && hasAppeared
-    }
-
-    @ToolbarContentBuilder
-    private var toolbarContent: some ToolbarContent {
-        ToolbarItem(placement: .navigation) {
-            HStack(alignment: .firstTextBaseline, spacing: 5) {
-                Text("Squarify")
-                    .font(.system(size: 40, weight: .black))
-
-                Text("Pro")
-                    .font(.system(size: 14, weight: .regular))
-                    .opacity(showProText ? 1 : 0)
-                    .scaleEffect(showProText ? 1 : 0.5, anchor: .leading)
-                    .rotationEffect(.degrees(showProText ? 0 : 50), anchor: .leading)
+  public var body: some View {
+    NavigationStack {
+      PhotoPickerView(selection: $photoSelection)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background { BackgroundBlurView() }
+        .fullScreenCover(item: $photoSelection) { selection in
+          PhotoEditorView(
+            imagesToEdit: selection.photos,
+            imageSaver: DefaultImageSaver(),
+            thumbnailLoader: DefaultThumbnailLoader(),
+            onCancel: {
+              photoSelection = nil
             }
-            .animation(.spring(response: 0.5, dampingFraction: 0.4), value: hasAppeared)
-            .foregroundStyle(.white)
-            .shadow(color: .black.opacity(0.1), radius: 4, x: 2, y: 2)
+          )
         }
-
-        ToolbarItem(placement: .topBarTrailing) {
-            NavigationLink {
-                SettingsView()
-            } label: {
-                Label("_settings".localized, systemImage: "gearshape.fill")
-                    .labelStyle(.iconOnly)
-                    .font(.system(size: 20))
-                    .foregroundStyle(.white)
-                    .contentShape(Rectangle())
-                    .shadow(color: .black.opacity(0.1), radius: 4, x: 2, y: 2)
-            }
-            .buttonStyle(.plain)
+        .task {
+          guard !hasAppeared else { return }
+          try? await Task.sleep(for: .seconds(1))
+          hasAppeared = true
+        }
+        .overlay(alignment: .top) {
+          toolbarContent
         }
     }
+    .environment(proPlanService)
+  }
+
+  private var showProText: Bool {
+    proPlanService.currentStatus == .pro && hasAppeared
+  }
+
+
+  private var toolbarContent: some View {
+    HStack {
+      HStack(alignment: .firstTextBaseline, spacing: 5) {
+        Text("Squarify")
+          .font(.system(size: 40, weight: .black))
+
+        Text("Pro")
+          .font(.system(size: 14, weight: .regular))
+          .opacity(showProText ? 1 : 0)
+          .scaleEffect(showProText ? 1 : 0.5, anchor: .leading)
+          .rotationEffect(.degrees(showProText ? 0 : 50), anchor: .leading)
+      }
+      .animation(.spring(response: 0.5, dampingFraction: 0.4), value: hasAppeared)
+      .foregroundStyle(.white)
+      .shadow(color: .black.opacity(0.1), radius: 4, x: 2, y: 2)
+
+      Spacer()
+
+      NavigationLink {
+        SettingsView()
+      } label: {
+        Label("_settings".localized, systemImage: "gearshape.fill")
+          .labelStyle(.iconOnly)
+          .font(.system(size: 28))
+          .foregroundStyle(.white)
+          .contentShape(Rectangle())
+          .shadow(color: .black.opacity(0.1), radius: 4, x: 2, y: 2)
+      }
+      .buttonStyle(.plain)
+    }
+    .padding(.horizontal, 16)
+  }
 }
 
 #Preview {
-    AppView()
+  AppView()
 }

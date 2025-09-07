@@ -202,7 +202,7 @@ struct SettingsView: View {
     .padding(.horizontal, 20)
     .padding(.vertical)
     .presentationDetents([.fraction(1.0/3.0)])
-    .presentationCornerRadius(50)
+//    .presentationCornerRadius(50)
     .presentationDragIndicator(.visible)
   }
 }
