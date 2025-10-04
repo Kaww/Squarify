@@ -109,15 +109,20 @@ struct ConfigPanelView: View {
 
   private var backgroundView: some View {
     ZStack {
-      RoundedRectangle(cornerRadius: 16, style: .continuous)
-        .fill(.ultraThinMaterial)
+      if #available(iOS 26, *) {
+        Color.white.opacity(0.001)
+          .glassEffect(.regular.interactive(), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+      } else {
+        RoundedRectangle(cornerRadius: 16, style: .continuous)
+          .fill(.ultraThinMaterial)
 
-      RoundedRectangle(cornerRadius: 16, style: .continuous)
-        .stroke(LinearGradient(
-          colors: [.clear, .white.opacity(0.3)],
-          startPoint: .top,
-          endPoint: .bottom
-        ), lineWidth: 0.5)
+        RoundedRectangle(cornerRadius: 16, style: .continuous)
+          .stroke(LinearGradient(
+            colors: [.white.opacity(0.3), .clear, .white.opacity(0.3)],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+          ), lineWidth: 0.5)
+      }
     }
   }
 

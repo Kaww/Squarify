@@ -301,18 +301,23 @@ public struct PhotoEditorView<Saver: ImageSaver>: View {
         }
         .onAppear { previewBoxingSize = proxy.size }
         .onChange(of: proxy.size) { previewBoxingSize = $1 }
-        .border(tooDarkImagePreviewBorder, width: 1)
-        .animation(.linear(duration: 0.1), value: selectedFrameColor)
+        .overlay {
+          Rectangle()
+            .stroke(LinearGradient(colors: tooDarkImageBorderColors, startPoint: .topLeading, endPoint: .bottomTrailing), style: .init(lineWidth: 0.5))
+            .padding(0.25)
+        }
+        .animation(.easeOut(duration: 0.2), value: selectedFrameColor)
+        .animation(.easeOut(duration: 0.6), value: selectedFrameColor.isDark())
     }
     .aspectRatio(selectedAspectRatioMode.ratio, contentMode: .fit)
     .clipped()
   }
 
-  private var tooDarkImagePreviewBorder: Color {
-    guard selectedFrameColorMode == .color else { return .clear }
-    return selectedFrameColor.isDark()
-    ? .white.opacity(0.4)
-    : .clear
+  private var tooDarkImageBorderColors: [Color] {
+    if case .color = selectedFrameColorMode, selectedFrameColor.isDark() {
+      return [.clear, .white.opacity(0.3),  .clear, .white.opacity(0.3), .clear]
+    }
+    return [.clear]
   }
 
   private var frameColorView: some View {
