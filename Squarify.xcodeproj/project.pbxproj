@@ -29,6 +29,8 @@
 		49C578462BB3516E00E9137A /* Utils.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Utils.xctestplan; sourceTree = "<group>"; };
 		49C578482BB3576200E9137A /* Design.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = Design.xctestplan; sourceTree = "<group>"; };
 		49E067C72BCC60F800F4D111 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		49E72DEF30BF3C6D006CB494 /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
+		49E72DF030BF3C6D006CB494 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,6 +49,8 @@
 			isa = PBXGroup;
 			children = (
 				49E067C72BCC60F800F4D111 /* README.md */,
+				49E72DEF30BF3C6D006CB494 /* AGENTS.md */,
+				49E72DF030BF3C6D006CB494 /* CLAUDE.md */,
 				492D88592B61A1A7001F6B1D /* TestPlans */,
 				492D88552B61A10A001F6B1D /* Modules */,
 				49160A742B5EDE1800943FA1 /* Squarify */,
